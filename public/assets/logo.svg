@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7c3aed"/>
+      <stop offset="55%" stop-color="#ec4899"/>
+      <stop offset="100%" stop-color="#fb923c"/>
+    </linearGradient>
+    <linearGradient id="heart" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#fde68a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- rounded backdrop -->
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#bg)"/>
+
+  <!-- sparkles -->
+  <g fill="#ffffff">
+    <path d="M24 26 L27 34 L35 37 L27 40 L24 48 L21 40 L13 37 L21 34 Z" opacity="0.95"/>
+    <path d="M102 82 L104.4 88.6 L111 91 L104.4 93.4 L102 100 L99.6 93.4 L93 91 L99.6 88.6 Z" opacity="0.95"/>
+    <circle cx="104" cy="30" r="3.4" opacity="0.9"/>
+    <circle cx="24" cy="98" r="2.8" opacity="0.9"/>
+  </g>
+
+  <!-- heart -->
+  <path d="M64 96 C 36 76, 30 58, 40 46 C 47 37.5, 58 38, 64 46.5 C 70 38, 81 37.5, 88 46 C 98 58, 92 76, 64 96 Z"
+        fill="url(#heart)" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- heart highlight -->
+  <path d="M46 52 C 50 45, 58 44, 62 48" stroke="#ffffff" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.55"/>
+</svg>
