@@ -118,6 +118,7 @@ export const FaceMeshComponent: React.FC<Props> = ({ mode, onError }) => {
 
   const setFps = useStore((s) => s.setFps);
   const setApiMode = useStore((s) => s.setApiMode);
+  const setApiError = useStore((s) => s.setApiError);
   const setApiConfigured = useStore((s) => s.setApiConfigured);
   const setBeautyScore = useStore((s) => s.setBeautyScore);
   const setEmotion = useStore((s) => s.setEmotion);
@@ -227,6 +228,7 @@ export const FaceMeshComponent: React.FC<Props> = ({ mode, onError }) => {
         } catch (err) {
           console.warn('YouCam cloud score failed — keeping on-device score', err);
           setApiMode('youcam', false);
+          setApiError(err instanceof Error ? err.message : String(err));
         } finally {
           cloudBusyRef.current = false;
         }
@@ -450,7 +452,7 @@ export const FaceMeshComponent: React.FC<Props> = ({ mode, onError }) => {
     };
   }, [setApiConfigured]);
 
-  const { emotion, emotionConfidence, beautyScore, apiMode, apiHealthy, fps, skinTone, showMesh, glowScore } =
+  const { emotion, emotionConfidence, beautyScore, apiMode, apiHealthy, apiError, fps, skinTone, showMesh, glowScore } =
     useStore();
 
   return (
@@ -529,7 +531,16 @@ export const FaceMeshComponent: React.FC<Props> = ({ mode, onError }) => {
           <Chip
             size="small"
             icon={<AutoAwesomeIcon fontSize="small" />}
-            label={apiMode === 'youcam' ? (apiHealthy ? 'YouCam Cloud' : 'YouCam (offline)') : 'On-device AI'}
+            label={
+              apiMode === 'youcam'
+                ? apiHealthy
+                  ? 'YouCam Cloud'
+                  : apiError && /credit/i.test(apiError)
+                    ? 'Credits exhausted'
+                    : 'YouCam (offline)'
+                : 'On-device AI'
+            }
+            color={apiMode === 'youcam' && !apiHealthy && apiError && /credit/i.test(apiError) ? 'error' : 'default'}
             sx={{ background: 'rgba(0,0,0,0.55)', color: '#fff', backdropFilter: 'blur(4px)' }}
           />
           {skinTone && (

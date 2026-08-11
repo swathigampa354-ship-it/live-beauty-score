@@ -39,6 +39,8 @@ interface AppState {
   apiMode: ApiMode;
   /** false when the last API call failed (YouCam mode only) */
   apiHealthy: boolean;
+  /** last cloud error message (shown in UI, e.g. credits exhausted) */
+  apiError: string | null;
   fps: number;
   lastUpdate: number | null;
 
@@ -65,6 +67,7 @@ interface AppState {
   setGlowScore: (v: number | null) => void;
   setSkinAge: (v: number | null) => void;
   setApiMode: (m: ApiMode, healthy: boolean) => void;
+  setApiError: (msg: string | null) => void;
   setFps: (fps: number) => void;
   setLastUpdate: (ts: number) => void;
   setApiConfigured: (ok: boolean) => void;
@@ -87,6 +90,7 @@ export const useStore = create<AppState>((set) => ({
   skinAge: null,
   apiMode: 'ondevice',
   apiHealthy: true,
+  apiError: null,
   fps: 0,
   lastUpdate: null,
 
@@ -106,6 +110,7 @@ export const useStore = create<AppState>((set) => ({
   setGlowScore: (v) => set({ glowScore: v }),
   setSkinAge: (v) => set({ skinAge: v }),
   setApiMode: (m, healthy) => set({ apiMode: m, apiHealthy: healthy }),
+  setApiError: (msg) => set({ apiError: msg }),
   setFps: (fps) => set({ fps }),
   setLastUpdate: (ts) => set({ lastUpdate: ts }),
   setApiConfigured: (ok) => set({ apiConfigured: ok }),
@@ -126,6 +131,7 @@ export const useStore = create<AppState>((set) => ({
       skinAge: null,
       apiMode: 'ondevice',
       apiHealthy: true,
+      apiError: null,
       fps: 0,
       lastUpdate: null,
       apiConfigured: false,
