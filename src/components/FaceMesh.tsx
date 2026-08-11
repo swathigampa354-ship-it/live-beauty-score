@@ -464,12 +464,12 @@ export const FaceMeshComponent: React.FC<Props> = ({ mode, onError }) => {
         elevation={0}
         sx={{
           position: 'relative',
-          borderRadius: 22,
+          borderRadius: 16,
           overflow: 'hidden',
-          background: '#0b0b0d',
+          background: '#181715',
           aspectRatio: `${CANVAS_W} / ${CANVAS_H}`,
-          boxShadow: '0 20px 60px rgba(0,0,0,0.45)',
-          border: '1px solid rgba(255,255,255,0.08)',
+          boxShadow: '0 24px 70px rgba(20,20,19,0.45)',
+          border: '1px solid rgba(250,249,245,0.1)',
         }}
       >
         <canvas

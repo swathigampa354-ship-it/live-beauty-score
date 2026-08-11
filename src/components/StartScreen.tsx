@@ -12,44 +12,35 @@ interface Props {
 }
 
 const FEATURES = [
-  { icon: <AutoAwesomeIcon sx={{ fontSize: 15 }} />, label: 'Instant AR makeup that tracks your face' },
-  { icon: <SpeedIcon sx={{ fontSize: 15 }} />, label: 'Live beauty score — updated in real time' },
-  { icon: <EmojiEmotionsIcon sx={{ fontSize: 15 }} />, label: 'Emotion-aware effects — confetti when you smile' },
-  { icon: <LockIcon sx={{ fontSize: 15 }} />, label: 'On-device vision — your video never leaves the browser' },
+  { icon: <AutoAwesomeIcon sx={{ fontSize: 16 }} />, label: 'Instant AR makeup that tracks your face' },
+  { icon: <SpeedIcon sx={{ fontSize: 16 }} />, label: 'Live beauty score — updated in real time' },
+  { icon: <EmojiEmotionsIcon sx={{ fontSize: 16 }} />, label: 'Emotion-aware effects — confetti when you smile' },
+  { icon: <LockIcon sx={{ fontSize: 16 }} />, label: 'On-device vision — your video never leaves the browser' },
 ];
 
 /**
- * Apple-style hero: display typography with tight negative tracking,
- * staggered rise-in, a soft glow behind the logo, a white primary pill and
- * a translucent secondary pill.
+ * Warm-canvas editorial hero (Claude playbook):
+ * serif display headline with negative tracking, coral primary CTA,
+ * cream feature tiles, badge-pill chips, dark footer of page reserved
+ * for product chrome (the camera).
  */
 export const StartScreen: React.FC<Props> = ({ onStart }) => (
-  <Box sx={{ textAlign: 'center', pt: { xs: 5, sm: 9 }, pb: { xs: 4, sm: 7 }, px: 2, maxWidth: 620, mx: 'auto' }}>
-    {/* logo + soft glow */}
-    <Box className="animate-rise" sx={{ position: 'relative', width: 84, height: 84, mx: 'auto', mb: 2.5 }}>
-      <Box
-        sx={{
-          position: 'absolute',
-          inset: -40,
-          background:
-            'radial-gradient(circle, rgba(168,85,247,0.35), rgba(236,72,153,0.18) 55%, transparent 75%)',
-          filter: 'blur(18px)',
-        }}
-      />
-      <img src="/assets/logo.svg" alt="Live-Beauty-Score logo" style={{ position: 'relative', width: 84, height: 84 }} />
+  <Box sx={{ textAlign: 'center', pt: { xs: 5, sm: 8 }, pb: { xs: 4, sm: 6 }, px: 2, maxWidth: 640, mx: 'auto' }}>
+    {/* logo */}
+    <Box className="animate-rise" sx={{ width: 72, height: 72, mx: 'auto', mb: 2 }}>
+      <img src="/assets/logo.svg" alt="Live-Beauty-Score logo" style={{ width: 72, height: 72 }} />
     </Box>
 
     <Typography
       component="h1"
       className="animate-rise"
       sx={{
-        fontSize: { xs: '2.15rem', sm: '3rem' },
-        fontWeight: 750,
-        letterSpacing: '-0.035em',
-        lineHeight: 1.04,
-        background: 'linear-gradient(180deg, #fff 55%, rgba(235,235,245,0.72))',
-        WebkitBackgroundClip: 'text',
-        WebkitTextFillColor: 'transparent',
+        fontFamily: "'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif",
+        fontSize: { xs: '2.4rem', sm: '3.4rem' },
+        fontWeight: 400,
+        letterSpacing: '-0.02em',
+        lineHeight: 1.05,
+        color: 'var(--ink)',
       }}
     >
       Live‑Beauty‑Score
@@ -57,10 +48,10 @@ export const StartScreen: React.FC<Props> = ({ onStart }) => (
 
     <Typography
       className="animate-rise"
-      sx={{ mt: 1.3, color: 'rgba(235,235,245,0.62)', fontSize: { xs: 15, sm: 17 }, letterSpacing: '-0.01em', animationDelay: '60ms' }}
+      sx={{ mt: 1.2, color: 'var(--muted)', fontSize: { xs: 15, sm: 17 }, animationDelay: '60ms' }}
     >
       Instant AR makeup · real-time beauty scoring
-      <Box component="span" sx={{ display: 'block', mt: 0.4, fontSize: '0.86em', color: 'rgba(235,235,245,0.4)' }}>
+      <Box component="span" sx={{ display: 'block', mt: 0.3, fontSize: '0.85em', color: 'var(--muted-soft)' }}>
         Powered by Mediapipe on-device vision + YouCam Skin AI
       </Box>
     </Typography>
@@ -70,53 +61,66 @@ export const StartScreen: React.FC<Props> = ({ onStart }) => (
       sx={{
         listStyle: 'none',
         p: 0,
-        m: '30px auto 34px',
-        display: 'flex',
-        flexDirection: 'column',
+        m: '28px auto 32px',
+        display: 'grid',
+        gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' },
         gap: 10,
-        alignItems: 'center',
-        maxWidth: 360,
+        maxWidth: 460,
+        textAlign: 'left',
       }}
     >
       {FEATURES.map((f, i) => (
-        <Box component="li" key={f.label} className="animate-rise" sx={{ display: 'flex', alignItems: 'center', gap: 10, animationDelay: `${120 + i * 50}ms` }}>
+        <Box
+          component="li"
+          key={f.label}
+          className="animate-rise card-cream"
+          sx={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 10,
+            px: 1.4,
+            py: 1.2,
+            borderRadius: 2,
+            animationDelay: `${120 + i * 50}ms`,
+          }}
+        >
           <Box
             sx={{
-              width: 28,
-              height: 28,
-              borderRadius: 9,
+              width: 30,
+              height: 30,
+              borderRadius: 2,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              color: '#fff',
-              background: 'rgba(255,255,255,0.1)',
-              border: '1px solid rgba(255,255,255,0.12)',
+              color: 'var(--primary)',
+              background: 'rgba(204,120,92,0.12)',
+              flexShrink: 0,
             }}
           >
             {f.icon}
           </Box>
-          <Typography sx={{ fontSize: 13.5, color: 'rgba(235,235,245,0.78)', letterSpacing: '-0.005em' }}>{f.label}</Typography>
+          <Typography sx={{ fontSize: 13, color: 'var(--body)', lineHeight: 1.4 }}>{f.label}</Typography>
         </Box>
       ))}
     </Box>
 
     <Box className="animate-rise" sx={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap', animationDelay: '320ms' }}>
       <button type="button" className="btn-primary pressable" onClick={() => onStart('live')}>
-        <VideocamIcon sx={{ fontSize: 18 }} /> Start Live Camera
+        <VideocamIcon sx={{ fontSize: 17 }} /> Start Live Camera
       </button>
-      <button type="button" className="btn-glass pressable" onClick={() => onStart('demo')}>
-        <MovieIcon sx={{ fontSize: 18 }} /> Watch Demo Reel
+      <button type="button" className="btn-secondary pressable" onClick={() => onStart('demo')}>
+        <MovieIcon sx={{ fontSize: 17 }} /> Watch Demo Reel
       </button>
     </Box>
 
-    <Box className="animate-rise" sx={{ mt: 3.2, display: 'flex', gap: 0.9, justifyContent: 'center', flexWrap: 'wrap', animationDelay: '380ms' }}>
-      <Chip size="small" variant="outlined" label="YouCam Skin AI: analysis + try-on" sx={{ color: 'rgba(235,235,245,0.55)', borderColor: 'rgba(255,255,255,0.16)', fontSize: 11 }} />
-      <Chip size="small" variant="outlined" label="30–60 fps face mesh" sx={{ color: 'rgba(235,235,245,0.55)', borderColor: 'rgba(255,255,255,0.16)', fontSize: 11 }} />
-      <Chip size="small" variant="outlined" label="Works on phone & laptop" sx={{ color: 'rgba(235,235,245,0.55)', borderColor: 'rgba(255,255,255,0.16)', fontSize: 11 }} />
+    <Box className="animate-rise" sx={{ mt: 3, display: 'flex', gap: 0.9, justifyContent: 'center', flexWrap: 'wrap', animationDelay: '380ms' }}>
+      <Chip size="small" label="YouCam Skin AI: analysis + try-on" sx={{ color: 'var(--muted)', borderColor: 'var(--hairline)', fontSize: 11, background: 'var(--surface-card)' }} />
+      <Chip size="small" label="30–60 fps face mesh" sx={{ color: 'var(--muted)', borderColor: 'var(--hairline)', fontSize: 11, background: 'var(--surface-card)' }} />
+      <Chip size="small" label="Works on phone & laptop" sx={{ color: 'var(--muted)', borderColor: 'var(--hairline)', fontSize: 11, background: 'var(--surface-card)' }} />
     </Box>
 
-    <Typography className="animate-rise" variant="caption" sx={{ display: 'block', mt: 2.6, color: 'rgba(235,235,245,0.36)', animationDelay: '430ms' }}>
-      No camera? The <strong style={{ color: 'rgba(235,235,245,0.6)' }}>Demo Reel</strong> runs sample faces through the full pipeline.
+    <Typography className="animate-rise" variant="caption" sx={{ display: 'block', mt: 2.4, color: 'var(--muted-soft)', animationDelay: '430ms' }}>
+      No camera? The <strong style={{ color: 'var(--body)' }}>Demo Reel</strong> runs sample faces through the full pipeline.
     </Typography>
   </Box>
 );

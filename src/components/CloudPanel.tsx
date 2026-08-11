@@ -38,9 +38,9 @@ export const CloudPanel: React.FC = () => {
   const toneCost = UNIT_COST['skin-tone-analysis'] ?? 20;
 
   return (
-    <Paper elevation={0} className="glass" sx={{ p: 2.2, borderRadius: 22, background: 'transparent' }}>
+    <Paper elevation={0} className="card-cream" sx={{ p: 2.2, borderRadius: 16, background: 'var(--surface-card)' }}>
       <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 1 }}>
-        <Typography variant="overline" sx={{ color: 'rgba(235,235,245,0.5)', letterSpacing: '0.09em', fontSize: 10.5 }}>
+        <Typography variant="overline" sx={{ color: 'var(--muted)', fontSize: 10.5 }}>
           YouCam Cloud
         </Typography>
 
@@ -52,7 +52,7 @@ export const CloudPanel: React.FC = () => {
               label={`${remaining} / ${TOTAL_UNITS} units left`}
               color={remaining < 100 ? 'error' : remaining < 300 ? 'warning' : 'success'}
               variant="outlined"
-              sx={{ fontWeight: 600, borderColor: 'rgba(255,255,255,0.2)' }}
+              sx={{ fontWeight: 600, background: 'var(--canvas)', borderColor: 'var(--hairline)' }}
             />
           ) : (
             <Chip
@@ -60,7 +60,7 @@ export const CloudPanel: React.FC = () => {
               icon={<CloudOffIcon fontSize="small" />}
               label="API key not configured"
               variant="outlined"
-              sx={{ color: 'rgba(235,235,245,0.6)', borderColor: 'rgba(255,255,255,0.2)' }}
+              sx={{ color: 'var(--muted)', background: 'var(--canvas)', borderColor: 'var(--hairline)' }}
             />
           )}
           {glowScore !== null && (
@@ -79,7 +79,7 @@ export const CloudPanel: React.FC = () => {
           onChange={(e) => setCloudEnabled(e.target.checked)}
           inputProps={{ 'aria-label': 'Enable YouCam cloud scoring' }}
         />
-        <Typography sx={{ fontSize: 13, color: apiConfigured ? 'rgba(235,235,245,0.82)' : 'rgba(235,235,245,0.45)' }}>
+        <Typography sx={{ fontSize: 13, color: apiConfigured ? 'var(--body)' : 'var(--muted-soft)' }}>
           {!apiConfigured
             ? 'Add YOUCAM_API_KEY on the server (Vercel env or .env) to unlock cloud scoring.'
             : remaining < 29
@@ -95,7 +95,7 @@ export const CloudPanel: React.FC = () => {
         <Box
           role="group"
           aria-label="Cloud scoring cadence"
-          sx={{ display: 'inline-flex', p: 0.4, borderRadius: 999, background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.1)', gap: 0.2 }}
+          sx={{ display: 'inline-flex', p: 0.4, borderRadius: 999, background: 'rgba(20,20,19,0.07)', border: '1px solid var(--hairline)', gap: 0.2 }}
         >
           {CADENCE.map((c) => {
             const on = cloudEnabled && cadence === c.value;
@@ -121,9 +121,9 @@ export const CloudPanel: React.FC = () => {
                   fontSize: 12,
                   fontWeight: 650,
                   letterSpacing: '-0.005em',
-                  color: on ? '#0a0a0c' : cloudEnabled ? 'rgba(235,235,245,0.65)' : 'rgba(235,235,245,0.3)',
-                  background: on ? '#fff' : 'transparent',
-                  boxShadow: on ? '0 1px 4px rgba(0,0,0,0.35)' : 'none',
+                  color: on ? '#fff' : cloudEnabled ? 'var(--body)' : 'var(--muted-soft)',
+                  background: on ? 'var(--primary)' : 'transparent',
+                  boxShadow: on ? '0 2px 6px rgba(169,88,62,0.3)' : 'none',
                   transition: 'background 220ms cubic-bezier(0.21,1.02,0.73,1), color 180ms ease',
                 }}
               >
@@ -145,7 +145,7 @@ export const CloudPanel: React.FC = () => {
 
         <button
           type="button"
-          className="btn-glass pressable"
+          className="btn-secondary pressable"
           style={{ padding: '9px 18px', fontSize: 13 }}
           disabled={!apiConfigured || !cloudEnabled || remaining < toneCost}
           onClick={() => requestTones()}
@@ -153,7 +153,7 @@ export const CloudPanel: React.FC = () => {
           <ColorLensIcon sx={{ fontSize: 15 }} /> Analyze tones ({toneCost}u)
         </button>
 
-        <Typography variant="caption" sx={{ color: 'rgba(235,235,245,0.4)' }}>
+        <Typography variant="caption" sx={{ color: 'var(--muted-soft)' }}>
           Auto cadence runs Glow only · Tones once per session · {pct}% of grant used
         </Typography>
       </Box>

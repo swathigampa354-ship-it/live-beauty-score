@@ -147,25 +147,24 @@ export const AIStudioPanel: React.FC = () => {
 
   const buttonSx = {
     borderRadius: 999,
-    color: '#fff',
-    borderColor: 'rgba(255,255,255,0.14)',
-    background: 'rgba(255,255,255,0.07)',
-    backdropFilter: 'blur(16px) saturate(180%)',
+    color: 'var(--on-dark)',
+    borderColor: 'rgba(250,249,245,0.18)',
+    background: 'var(--dark-elevated)',
     textTransform: 'none',
     fontWeight: 600,
     letterSpacing: '-0.005em',
-    '&:hover': { background: 'rgba(255,255,255,0.14)', borderColor: 'rgba(255,255,255,0.25)' },
+    '&:hover': { background: 'rgba(250,249,245,0.12)', borderColor: 'rgba(250,249,245,0.3)' },
     '&:active': { transform: 'scale(0.97)' },
   };
 
   return (
     <Paper
       elevation={0}
-      className="glass"
-      sx={{ p: 2.2, borderRadius: 22, background: 'transparent' }}
+      className="dark-panel"
+      sx={{ p: 2.2, borderRadius: 16, background: 'var(--dark)' }}
     >
       <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 1 }}>
-        <Typography variant="overline" sx={{ color: 'rgba(235,235,245,0.5)', letterSpacing: '0.09em', fontSize: 10.5 }}>
+        <Typography variant="overline" sx={{ color: 'rgba(160,157,150,0.85)', fontSize: 10.5 }}>
           AI Studio — real YouCam transformations
         </Typography>
         <Chip
@@ -193,7 +192,7 @@ export const AIStudioPanel: React.FC = () => {
           {busy === 'report' ? <CircularProgress size={14} color="inherit" /> : '📋 Full Skin Report'}
           <Box component="span" sx={{ ml: 0.6, opacity: 0.6 }}>16u</Box>
         </Button>
-        <Typography variant="caption" sx={{ color: 'rgba(255,255,255,0.4)', alignSelf: 'center' }}>
+        <Typography variant="caption" sx={{ color: 'rgba(160,157,150,0.8)', alignSelf: 'center' }}>
           {busy ? 'Processing with YouCam…' : 'One tap = a real AI transformation of your current frame'}
         </Typography>
       </Box>

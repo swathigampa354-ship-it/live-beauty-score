@@ -22,60 +22,66 @@ import { useStore } from './store';
 
 const theme = createTheme({
   palette: {
-    mode: 'dark',
-    primary: { main: '#a855f7' },
-    secondary: { main: '#ec4899' },
-    success: { main: '#30d158' },
-    warning: { main: '#ffd60a' },
-    error: { main: '#ff453a' },
-    background: { default: '#0a0a0c', paper: '#1c1c1e' },
+    mode: 'light',
+    primary: { main: '#cc785c' },
+    secondary: { main: '#5db8a6' },
+    success: { main: '#5db872' },
+    warning: { main: '#d4a017' },
+    error: { main: '#c64545' },
+    background: { default: '#faf9f5', paper: '#efe9de' },
+    text: { primary: '#141413', secondary: '#3d3d3a' },
   },
   typography: {
     fontFamily:
-      "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, system-ui, sans-serif",
-    h4: { fontWeight: 750, letterSpacing: '-0.03em', lineHeight: 1.05 },
-    h5: { fontWeight: 700, letterSpacing: '-0.02em', lineHeight: 1.15 },
-    h6: { fontWeight: 700, letterSpacing: '-0.02em' },
-    subtitle1: { letterSpacing: '-0.01em' },
+      "'Inter', 'Styrene B', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+    // editorial serif display headings (Copernicus → web serif stack)
+    h4: { fontFamily: "'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif", fontWeight: 400, letterSpacing: '-0.02em', lineHeight: 1.1 },
+    h5: { fontFamily: "'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif", fontWeight: 400, letterSpacing: '-0.015em', lineHeight: 1.15 },
+    h6: { fontFamily: "'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif", fontWeight: 400, letterSpacing: '-0.01em', lineHeight: 1.2 },
+    subtitle1: { letterSpacing: 0 },
     body2: { letterSpacing: 0 },
     caption: { letterSpacing: '0.02em' },
-    overline: { letterSpacing: '0.09em' },
+    overline: { letterSpacing: '0.12em', fontWeight: 600 },
   },
-  shape: { borderRadius: 14 },
+  shape: { borderRadius: 8 },
   components: {
     MuiCssBaseline: {
       styleOverrides: {
         body: {
           background:
-            'radial-gradient(1100px 650px at 12% -8%, rgba(124,58,237,0.14) 0%, transparent 55%), radial-gradient(900px 550px at 108% 12%, rgba(236,72,153,0.1) 0%, transparent 50%), #0a0a0c',
+            'radial-gradient(900px 520px at 10% -6%, rgba(204,120,92,0.10) 0%, transparent 55%), radial-gradient(800px 480px at 108% 8%, rgba(232,165,90,0.08) 0%, transparent 50%), #faf9f5',
           backgroundAttachment: 'fixed',
         },
       },
     },
     MuiPaper: { styleOverrides: { root: { backgroundImage: 'none' } } },
-    MuiButton: { styleOverrides: { root: { textTransform: 'none', fontWeight: 600, borderRadius: 12 } } },
+    MuiButton: { styleOverrides: { root: { textTransform: 'none', fontWeight: 500, borderRadius: 8 } } },
     MuiChip: { styleOverrides: { root: { borderRadius: 999 } } },
     MuiBackdrop: {
       styleOverrides: {
         root: {
-          backgroundColor: 'rgba(0,0,0,0.5)',
-          backdropFilter: 'blur(8px)',
-          WebkitBackdropFilter: 'blur(8px)',
+          backgroundColor: 'rgba(20,20,19,0.4)',
+          backdropFilter: 'blur(6px)',
+          WebkitBackdropFilter: 'blur(6px)',
         },
       },
     },
     MuiDialog: {
       styleOverrides: {
         paper: {
-          background: 'rgba(28,28,30,0.85)',
-          backdropFilter: 'blur(40px) saturate(180%)',
-          WebkitBackdropFilter: 'blur(40px) saturate(180%)',
-          borderRadius: 28,
-          border: '1px solid rgba(255,255,255,0.12)',
-          boxShadow: '0 24px 80px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1)',
-          color: '#fff',
+          background: '#181715', // dark product surface — results pop
+          borderRadius: 20,
+          border: '1px solid rgba(250,249,245,0.12)',
+          boxShadow: '0 24px 80px rgba(0,0,0,0.45)',
+          color: '#faf9f5',
           backgroundImage: 'none',
         },
+      },
+    },
+    MuiTooltip: {
+      styleOverrides: {
+        tooltip: { background: '#181715', color: '#faf9f5', fontSize: 12, borderRadius: 8 },
+        arrow: { color: '#181715' },
       },
     },
   },
@@ -119,30 +125,30 @@ export default function App() {
     <ThemeProvider theme={theme}>
       <CssBaseline />
 
-      {/* translucent material header — content scrolls under it */}
+      {/* cream translucent header */}
       <Box
         component="header"
         sx={{
           position: 'sticky',
           top: 0,
           zIndex: 1200,
-          backdropFilter: 'blur(24px) saturate(180%)',
-          WebkitBackdropFilter: 'blur(24px) saturate(180%)',
-          background: 'rgba(10,10,12,0.62)',
-          borderBottom: '1px solid rgba(255,255,255,0.08)',
+          backdropFilter: 'blur(20px) saturate(160%)',
+          WebkitBackdropFilter: 'blur(20px) saturate(160%)',
+          background: 'rgba(250,249,245,0.82)',
+          borderBottom: '1px solid var(--hairline)',
         }}
       >
         <Box sx={{ maxWidth: 900, mx: 'auto', px: { xs: 2, sm: 3 }, height: 56, display: 'flex', alignItems: 'center', gap: 1.5 }}>
           <img src="/assets/logo.svg" alt="" style={{ height: 30, width: 30 }} />
-          <Typography sx={{ flexGrow: 1, fontWeight: 700, fontSize: 17, letterSpacing: '-0.02em', color: '#fff' }}>
+          <Typography sx={{ flexGrow: 1, fontWeight: 600, fontSize: 17, letterSpacing: '-0.01em', color: 'var(--ink)' }}>
             Live‑Beauty‑Score
           </Typography>
           {running && (
             <>
-              <button type="button" className="btn-glass pressable" style={{ padding: '7px 14px', fontSize: 12.5 }} onClick={goHome}>
+              <button type="button" className="btn-secondary pressable" style={{ padding: '7px 14px', fontSize: 13 }} onClick={goHome}>
                 <ArrowBackIcon sx={{ fontSize: 14 }} /> Back
               </button>
-              <button type="button" className="btn-primary pressable" style={{ padding: '7px 14px', fontSize: 12.5 }} onClick={share}>
+              <button type="button" className="btn-primary pressable" style={{ padding: '7px 14px', fontSize: 13 }} onClick={share}>
                 <ShareIcon sx={{ fontSize: 14 }} /> Share
               </button>
             </>
@@ -159,7 +165,7 @@ export default function App() {
               <Typography variant="h5" gutterBottom sx={{ mb: 0.5 }}>
                 {screen === 'live' ? 'Live AR mirror' : 'Demo reel'}
               </Typography>
-              <Typography variant="body2" sx={{ color: 'rgba(235,235,245,0.5)' }}>
+              <Typography variant="body2" sx={{ color: 'var(--muted)' }}>
                 {screen === 'live'
                   ? 'Smile for confetti, frown and it rains — your score updates in real time.'
                   : 'Sample faces run through the full pipeline — no camera needed.'}
@@ -175,7 +181,8 @@ export default function App() {
         )}
       </Container>
 
-      <Box component="footer" sx={{ textAlign: 'center', py: 3, color: 'rgba(235,235,245,0.4)' }}>
+      {/* dark footer band — closes the page with product chrome */}
+      <Box component="footer" sx={{ textAlign: 'center', py: 4, mt: 4, background: '#181715', color: 'rgba(160,157,150,0.9)' }}>
         <Typography variant="caption">
           Built for the YouCam API Hackathon · React + TypeScript + Mediapipe ·{' '}
           <FooterStatus />

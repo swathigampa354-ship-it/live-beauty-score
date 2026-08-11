@@ -28,8 +28,8 @@ export const FilterPicker: React.FC = () => {
   };
 
   return (
-    <Paper elevation={0} className="glass" sx={{ p: 2.2, borderRadius: 22, background: 'transparent' }}>
-      <Typography variant="overline" sx={{ color: 'rgba(235,235,245,0.5)', letterSpacing: '0.09em', fontSize: 10.5 }}>
+    <Paper elevation={0} className="card-cream" sx={{ p: 2.2, borderRadius: 16, background: 'var(--surface-card)' }}>
+      <Typography variant="overline" sx={{ color: 'var(--muted)', fontSize: 10.5 }}>
         AR Filters
       </Typography>
 
@@ -58,8 +58,8 @@ export const FilterPicker: React.FC = () => {
                   borderRadius: '50%',
                   background: s.hex,
                   cursor: 'pointer',
-                  border: active ? '2.5px solid #fff' : '2.5px solid rgba(255,255,255,0.25)',
-                  outline: active ? '3px solid rgba(255,255,255,0.22)' : 'none',
+                  border: active ? '2.5px solid var(--ink)' : '2.5px solid rgba(20,20,19,0.18)',
+                  outline: active ? '3px solid rgba(204,120,92,0.3)' : 'none',
                   transform: active ? 'scale(1.08)' : 'scale(1)',
                   boxShadow: '0 2px 10px rgba(0,0,0,0.35)',
                   transition:
@@ -82,8 +82,8 @@ export const FilterPicker: React.FC = () => {
           variant={showMesh ? 'filled' : 'outlined'}
           sx={
             showMesh
-              ? { background: 'rgba(236,72,153,0.85)', color: '#fff', fontWeight: 600, border: 'none' }
-              : { color: 'rgba(235,235,245,0.7)', borderColor: 'rgba(255,255,255,0.22)' }
+              ? { background: 'var(--primary)', color: '#fff', fontWeight: 600, border: 'none' }
+              : { color: 'var(--body)', borderColor: 'var(--hairline)', background: 'var(--canvas)' }
           }
         />
       </Box>
@@ -97,8 +97,8 @@ export const FilterPicker: React.FC = () => {
           mt: 1.6,
           p: 0.4,
           borderRadius: 999,
-          background: 'rgba(255,255,255,0.08)',
-          border: '1px solid rgba(255,255,255,0.1)',
+          background: 'rgba(20,20,19,0.07)',
+          border: '1px solid var(--hairline)',
           gap: 0.2,
         }}
       >
@@ -126,9 +126,9 @@ export const FilterPicker: React.FC = () => {
                 fontSize: 12.5,
                 fontWeight: 650,
                 letterSpacing: '-0.005em',
-                color: on ? '#0a0a0c' : 'rgba(235,235,245,0.65)',
-                background: on ? '#fff' : 'transparent',
-                boxShadow: on ? '0 1px 4px rgba(0,0,0,0.35)' : 'none',
+                color: on ? '#fff' : 'var(--body)',
+                background: on ? 'var(--primary)' : 'transparent',
+                boxShadow: on ? '0 2px 6px rgba(169,88,62,0.3)' : 'none',
                 transition: 'background 220ms cubic-bezier(0.21,1.02,0.73,1), color 180ms ease',
               }}
             >

@@ -1,27 +1,52 @@
 /* ===========================================================================
-   Live-Beauty-Score — Apple-inspired design system
-   - system font with optical sizing, size-specific tracking
-   - frosted translucent materials (backdrop-filter), hairline borders
-   - instant press feedback, materialized surfaces
-   - full prefers-reduced-motion / reduced-transparency / contrast support
+   Live-Beauty-Score — "Warm Canvas Editorial" design system
+   Adapted from the Claude design playbook (VoltAgent/awesome-design-md):
+   - tinted cream canvas (#faf9f5) — warm, not cool gray
+   - coral primary (#cc785c) — warm, human, beauty-brand voltage
+   - serif display headlines + humanist sans body (literary editorial voice)
+   - light cream cards for features, DARK surfaces for product chrome
+     (the camera viewport + AI Studio are "the product" → dark)
+   - hierarchical radius: 8px controls · 12px cards · 16px hero · pill badges
    =========================================================================== */
 
 :root {
-  --bg: #0a0a0c;
-  --surface: rgba(255, 255, 255, 0.07);
-  --surface-strong: rgba(28, 28, 30, 0.72);
-  --hairline: rgba(255, 255, 255, 0.12);
-  --text-primary: #ffffff;
-  --text-secondary: rgba(235, 235, 245, 0.62);
-  --text-tertiary: rgba(235, 235, 245, 0.38);
-  --accent: #a855f7;
-  --accent-2: #ec4899;
-  --green: #30d158;
-  --amber: #ffd60a;
-  --red: #ff453a;
-  --cyan: #64d2ff;
-  --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text',
-    'Segoe UI', Roboto, 'Helvetica Neue', Arial, system-ui, sans-serif;
+  /* Claude palette */
+  --primary: #cc785c;
+  --primary-active: #a9583e;
+  --primary-disabled: #e6dfd8;
+  --ink: #141413;
+  --body: #3d3d3a;
+  --muted: #6c6a64;
+  --muted-soft: #8e8b82;
+  --hairline: #e6dfd8;
+  --hairline-soft: #ebe6df;
+  --canvas: #faf9f5;
+  --surface-card: #efe9de;
+  --surface-cream-strong: #e8e0d2;
+  --dark: #181715;
+  --dark-elevated: #252320;
+  --dark-soft: #1f1e1b;
+  --on-primary: #ffffff;
+  --on-dark: #faf9f5;
+  --on-dark-soft: #a09d96;
+  --accent-teal: #5db8a6;
+  --accent-amber: #e8a55a;
+  --success: #5db872;
+  --warning: #d4a017;
+  --error: #c64545;
+
+  /* type */
+  --serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino,
+    Georgia, 'Times New Roman', serif;
+  --sans: 'Inter', 'Styrene B', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  /* radius */
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-xl: 16px;
+  --r-pill: 9999px;
 }
 
 html,
@@ -32,9 +57,9 @@ body,
 }
 
 body {
-  font-family: var(--font);
-  color: var(--text-primary);
-  background: var(--bg);
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--canvas);
   font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -45,35 +70,38 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid rgba(10, 132, 255, 0.85);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
-  border-radius: 6px;
+  border-radius: var(--r-sm);
 }
 
-/* ---------------- translucent materials ---------------- */
-.glass {
-  background: var(--surface);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border: 1px solid var(--hairline);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+::selection {
+  background: rgba(204, 120, 92, 0.25);
 }
 
-.glass-strong {
-  background: var(--surface-strong);
-  backdrop-filter: blur(32px) saturate(180%);
-  -webkit-backdrop-filter: blur(32px) saturate(180%);
+/* ---------------- surfaces ---------------- */
+.card-cream {
+  background: var(--surface-card);
   border: 1px solid var(--hairline);
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  border-radius: var(--r-lg);
+  box-shadow: 0 1px 2px rgba(20, 20, 19, 0.04);
+}
+
+.dark-panel {
+  background: var(--dark);
+  border: 1px solid rgba(250, 249, 245, 0.1);
+  border-radius: var(--r-lg);
+  color: var(--on-dark);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
 }
 
 /* ---------------- press feedback — instant, on pointer-down ---------------- */
 .pressable {
-  transition: transform 100ms ease-out, opacity 150ms ease-out;
+  transition: transform 100ms ease-out, background 160ms ease-out,
+    box-shadow 160ms ease-out, opacity 150ms ease-out;
 }
 .pressable:active {
   transform: scale(0.97);
-  opacity: 0.92;
 }
 
 /* ---------------- buttons ---------------- */
@@ -82,46 +110,82 @@ body {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background: #fff;
-  color: #0a0a0c;
+  background: var(--primary);
+  color: var(--on-primary);
   border: none;
-  border-radius: 999px;
-  padding: 13px 26px;
-  font: 650 15px/1 var(--font);
-  letter-spacing: -0.01em;
+  border-radius: var(--r-md);
+  padding: 12px 22px;
+  font: 500 14px/1 var(--sans);
+  letter-spacing: 0;
   cursor: pointer;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
-  transition: transform 100ms ease-out, box-shadow 200ms ease-out, background 200ms ease-out;
+  box-shadow: 0 2px 8px rgba(169, 88, 62, 0.28);
+  transition: transform 100ms ease-out, background 160ms ease-out,
+    box-shadow 160ms ease-out;
 }
 .btn-primary:hover {
-  background: rgba(255, 255, 255, 0.92);
+  background: var(--primary-active);
+  box-shadow: 0 3px 12px rgba(169, 88, 62, 0.35);
 }
 .btn-primary:active {
   transform: scale(0.97);
 }
+.btn-primary:disabled {
+  background: var(--primary-disabled);
+  color: var(--muted);
+  box-shadow: none;
+  cursor: default;
+}
 
-.btn-glass {
+.btn-secondary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background: var(--surface);
-  color: #fff;
+  background: var(--canvas);
+  color: var(--ink);
   border: 1px solid var(--hairline);
-  border-radius: 999px;
-  padding: 13px 26px;
-  font: 600 15px/1 var(--font);
-  letter-spacing: -0.01em;
+  border-radius: var(--r-md);
+  padding: 12px 22px;
+  font: 500 14px/1 var(--sans);
+  letter-spacing: 0;
   cursor: pointer;
-  backdrop-filter: blur(16px) saturate(180%);
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
-  transition: transform 100ms ease-out, background 200ms ease-out;
+  transition: transform 100ms ease-out, background 160ms ease-out;
 }
-.btn-glass:hover {
-  background: rgba(255, 255, 255, 0.12);
+.btn-secondary:hover {
+  background: var(--surface-card);
 }
-.btn-glass:active {
+.btn-secondary:active {
   transform: scale(0.97);
+}
+.btn-secondary:disabled {
+  color: var(--muted-soft);
+  cursor: default;
+}
+
+/* dark-surface secondary */
+.btn-dark-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--dark-elevated);
+  color: var(--on-dark);
+  border: 1px solid rgba(250, 249, 245, 0.16);
+  border-radius: var(--r-md);
+  padding: 10px 18px;
+  font: 500 14px/1 var(--sans);
+  cursor: pointer;
+  transition: transform 100ms ease-out, background 160ms ease-out;
+}
+.btn-dark-secondary:hover {
+  background: rgba(250, 249, 245, 0.1);
+}
+.btn-dark-secondary:active {
+  transform: scale(0.97);
+}
+.btn-dark-secondary:disabled {
+  color: var(--on-dark-soft);
+  cursor: default;
 }
 
 /* ---------------- animations ---------------- */
@@ -139,13 +203,11 @@ body {
 @keyframes materialize {
   from {
     opacity: 0;
-    transform: scale(0.96) translateY(8px);
-    filter: blur(6px);
+    transform: scale(0.97) translateY(8px);
   }
   to {
     opacity: 1;
     transform: none;
-    filter: blur(0);
   }
 }
 
@@ -171,7 +233,7 @@ body {
   animation: pop 380ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-/* ---------------- MUI iOS-style switch ---------------- */
+/* ---------------- iOS-style switch (light theme) ---------------- */
 .MuiSwitch-root {
   width: 51px !important;
   height: 31px !important;
@@ -184,28 +246,28 @@ body {
   width: 27px !important;
   height: 27px !important;
   background: #fff !important;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35) !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3) !important;
 }
 .MuiSwitch-track {
   border-radius: 15px !important;
-  background: rgba(120, 120, 128, 0.32) !important;
+  background: rgba(20, 20, 19, 0.16) !important;
   opacity: 1 !important;
 }
 .MuiSwitch-switchBase.Mui-checked {
   transform: translateX(20px) !important;
 }
 .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track {
-  background: #30d158 !important;
+  background: var(--success) !important;
   opacity: 1 !important;
 }
 
-/* ---------------- MUI slider (iOS look) ---------------- */
+/* ---------------- MUI slider (coral) ---------------- */
 .MuiSlider-root {
-  color: #ec4899 !important;
+  color: var(--primary) !important;
   height: 4px !important;
 }
 .MuiSlider-rail {
-  background: rgba(255, 255, 255, 0.18) !important;
+  background: rgba(20, 20, 19, 0.14) !important;
 }
 .MuiSlider-track {
   border: none !important;
@@ -214,19 +276,17 @@ body {
   width: 22px !important;
   height: 22px !important;
   background: #fff !important;
-  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.4) !important;
-  border: 1px solid rgba(0, 0, 0, 0.06) !important;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.35) !important;
+  border: 1px solid rgba(0, 0, 0, 0.1) !important;
 }
 .MuiSlider-thumb::after {
   box-shadow: none !important;
 }
 
-/* ---------------- MUI chip base: frosted pill ---------------- */
+/* ---------------- chips (badge pills) ---------------- */
 .MuiChip-root {
-  backdrop-filter: blur(14px) saturate(160%);
-  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border-radius: var(--r-pill) !important;
   font-weight: 500;
-  letter-spacing: 0.01em;
 }
 
 /* ---------------- scrollbars ---------------- */
@@ -235,14 +295,14 @@ body {
   height: 10px;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(20, 20, 19, 0.18);
   border-radius: 5px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 
-/* ---------------- accessibility: reduced motion / transparency / contrast ---------------- */
+/* ---------------- accessibility ---------------- */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -251,24 +311,5 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
-  }
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  .glass,
-  .glass-strong,
-  .btn-glass {
-    background: #1c1c1e !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-  }
-}
-
-@media (prefers-contrast: more) {
-  .glass,
-  .glass-strong,
-  .btn-glass {
-    background: #17171a !important;
-    border-color: rgba(255, 255, 255, 0.35);
   }
 }

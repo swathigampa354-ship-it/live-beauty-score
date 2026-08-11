@@ -9,9 +9,9 @@ interface Props {
 }
 
 function colorFor(value: number): string {
-  if (value >= 80) return '#30d158'; // iOS green
-  if (value >= 65) return '#ffd60a'; // iOS yellow
-  return '#ff453a'; // iOS red
+  if (value >= 80) return '#5db872'; // Claude success
+  if (value >= 65) return '#d4a017'; // Claude warning
+  return '#c64545'; // Claude error
 }
 
 /**
