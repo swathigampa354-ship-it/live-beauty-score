@@ -13,6 +13,22 @@
 // ---------------------------------------------------------------------------
 import { createTask, getUploadSlot, pollTask, putBytes, youcamKeyFromEnv } from '../lib/youcamProxy.mjs';
 
+/**
+ * Vercel's Node runtime auto-parses application/json bodies into objects,
+ * while a raw Node server (dev proxy) gives a string. Handle both.
+ */
+function parseBody(req) {
+  if (!req.body) return {};
+  if (typeof req.body === 'string') {
+    try {
+      return JSON.parse(req.body || '{}');
+    } catch {
+      return {};
+    }
+  }
+  return req.body;
+}
+
 export default async function handler(req, res) {
   const url = new URL(req.url, 'http://localhost');
   const action = url.searchParams.get('action');
@@ -30,7 +46,7 @@ export default async function handler(req, res) {
 
   try {
     if (action === 'upload') {
-      const body = JSON.parse(req.body || '{}');
+      const body = parseBody(req);
       const buf = Buffer.from(body.dataBase64 || '', 'base64');
       if (buf.length === 0) throw new Error('empty payload');
       const slot = await getUploadSlot(key, slug, {
@@ -42,7 +58,7 @@ export default async function handler(req, res) {
       await putBytes(up.url, up.method, up.headers, buf);
       res.status(200).json({ file_id: slot.file_id });
     } else if (action === 'task') {
-      const body = JSON.parse(req.body || '{}');
+      const body = parseBody(req);
       const taskId = await createTask(key, slug, body);
       res.status(200).json({ task_id: taskId });
     } else if (action === 'poll') {
