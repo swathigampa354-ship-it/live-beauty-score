@@ -9,7 +9,7 @@
 // ---------------------------------------------------------------------------
 import { createServer } from 'node:http';
 import { readFileSync, existsSync } from 'node:fs';
-import { createTask, getUploadSlot, pollTask, putBytes, youcamKeyFromEnv } from '../lib/youcamProxy.mjs';
+import { createTask, getUploadSlot, pollTask, putBytes, pickKey, youcamKeysFromEnv } from '../lib/youcamProxy.mjs';
 
 // tiny .env loader (no deps)
 if (existsSync('.env')) {
@@ -24,7 +24,8 @@ if (existsSync('.env')) {
 }
 
 const PORT = Number(process.env.PROXY_PORT || 8787);
-const key = youcamKeyFromEnv(process.env);
+const keys = youcamKeysFromEnv(process.env);
+const key = pickKey(keys);
 
 const server = createServer(async (req, res) => {
   res.setHeader('Access-Control-Allow-Origin', '*');

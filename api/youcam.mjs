@@ -11,7 +11,7 @@
 // Deploy: set YOUCAM_API_KEY in Vercel Project Settings → Environment
 // Variables. Local dev: `npm run proxy` (scripts/dev-proxy.mjs).
 // ---------------------------------------------------------------------------
-import { createTask, getUploadSlot, pollTask, putBytes, youcamKeyFromEnv } from '../lib/youcamProxy.mjs';
+import { createTask, getUploadSlot, pollTask, putBytes, pickKey, youcamKeysFromEnv } from '../lib/youcamProxy.mjs';
 
 /**
  * Vercel's Node runtime auto-parses application/json bodies into objects,
@@ -33,7 +33,8 @@ export default async function handler(req, res) {
   const url = new URL(req.url, 'http://localhost');
   const action = url.searchParams.get('action');
   const slug = url.searchParams.get('slug') || '';
-  const key = youcamKeyFromEnv(process.env);
+  const keys = youcamKeysFromEnv(process.env);
+  const key = pickKey(keys);
 
   if (action === 'health') {
     res.status(200).json({ configured: Boolean(key) });

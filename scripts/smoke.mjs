@@ -72,6 +72,7 @@ page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
 page.on('console', (m) => {
   const text = m.text();
   if (m.type() === 'log' && text.includes('[cloud-gate]')) console.log(text);
+  if (m.type() === 'warning' && (text.includes('YouCam') || text.includes('cloud'))) console.log('WARN:', text.slice(0, 300));
   // benign library INFO logged via console.error (TF Lite delegate notice)
   if (m.type() === 'error' && !text.includes('XNNPACK')) errors.push(`console: ${text}`);
 });
@@ -226,6 +227,40 @@ if (FAKE_CAMERA) {
       console.error('✗ glow score out of range or missing');
       process.exit(1);
     }
+
+    // ---- AI Studio: real AI Makeup transformation ----
+    console.log('→ AI STUDIO: AI Makeup…');
+    await page.getByRole('button', { name: /ai makeup/i }).click();
+
+    // wait for the result dialog to appear with the processed image
+    try {
+      await page.waitForFunction(
+        () => {
+          const imgs = [...document.querySelectorAll('.MuiDialog-root img')];
+          return imgs.some((i) => (i.src || '').includes('amazonaws.com'));
+        },
+        { timeout: 120_000 }
+      );
+      const imgSrc = await page.evaluate(() => {
+        const imgs = [...document.querySelectorAll('.MuiDialog-root img')];
+        return imgs.find((i) => (i.src || '').includes('amazonaws.com'))?.src ?? '';
+      });
+      console.log(`✓ AI Makeup dialog opened with processed image (${imgSrc.slice(0, 60)}…)`);
+      await page.waitForTimeout(1500);
+      await page.screenshot({ path: 'docs/screenshots/smoke-aimakeup.png' });
+    } catch (e) {
+      const diag = await page.evaluate(() => ({
+        dialogs: document.querySelectorAll('.MuiDialog-root').length,
+        imgs: [...document.querySelectorAll('.MuiDialog-root img')].map((i) => i.src.slice(0, 80)),
+        body: document.body.innerText.slice(-400),
+      }));
+      console.error('✗ AI Makeup dialog wait failed. diagnostics:', JSON.stringify(diag, null, 2));
+      if (errors.length) console.error('page errors:', errors.slice(-6));
+      throw e;
+    }
+    // close dialog
+    await page.getByRole('button', { name: /close results/i }).click().catch(() => {});
+    await page.waitForTimeout(500);
   }
 }
 

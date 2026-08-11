@@ -23,10 +23,20 @@
 
 import {
   glowFromSkinAnalysis,
+  parseAgingResult,
+  parseFitzpatrickResult,
+  parseMakeupResult,
   parseSkinAnalysisResult,
   parseSkinToneResult,
 } from './youcamParsers';
-import type { SkinAnalysisResult, SkinToneResult } from './youcamParsers';
+import type {
+  AgingResult,
+  FitzpatrickResult,
+  MakeupResult,
+  SkinAnalysisResult,
+  SkinToneResult,
+} from './youcamParsers';
+import type { FilterConfig } from '../store';
 
 const PROXY_BASE = '/api/youcam';
 
@@ -40,6 +50,10 @@ const envCost = (name: string, fallback: number): number => {
 export const UNIT_COST: Record<string, number> = {
   'skin-analysis': envCost('SKIN_ANALYSIS', 9),
   'skin-tone-analysis': envCost('SKIN_TONE_ANALYSIS', 20),
+  'skin-analysis-full': envCost('SKIN_ANALYSIS_FULL', 16), // 13–16 concerns
+  'makeup-vto': envCost('MAKEUP_VTO', 1),
+  aging: envCost('AGING', 2),
+  fitzpatrick: envCost('FITZPATRICK', 10),
 };
 
 /** Total units granted for the hackathon. */
@@ -85,7 +99,10 @@ async function proxyJson(path: string, init?: RequestInit): Promise<unknown> {
     } catch {
       /* ignore */
     }
-    throw new Error(`YouCam proxy ${path} failed (HTTP ${res.status}) ${detail}`);
+    const msg = detail.includes('CreditInsufficien')
+      ? 'API credits exhausted — add more units or a fresh key (YOUCAM_API_KEYS).'
+      : `YouCam proxy ${path} failed (HTTP ${res.status}) ${detail}`;
+    throw new Error(msg);
   }
   return res.json();
 }
@@ -235,6 +252,86 @@ export async function captureFaceJpeg(
   const ctx = off.getContext('2d')!;
   ctx.drawImage(source, sx, sy, size, size, 0, 0, width, height);
   return off.convertToBlob({ type: 'image/jpeg', quality: 0.85 });
+}
+
+/** Full 14-concern skin analysis (SD). Cost: 16 units. */
+export const FULL_SKIN_ACTIONS = [
+  'wrinkle', 'droopy_upper_eyelid', 'droopy_lower_eyelid', 'firmness',
+  'acne', 'moisture', 'eye_bag', 'dark_circle_v2', 'age_spot', 'radiance',
+  'redness', 'oiliness', 'pore', 'texture',
+];
+
+/** youcamSkinAnalysis with the full 14 concerns. */
+export async function youcamFullSkinReport(imageBlob: Blob): Promise<SkinAnalysisResult> {
+  return youcamSkinAnalysis(imageBlob, FULL_SKIN_ACTIONS);
+}
+
+/** Builds makeup-vto effects from the user's filter config. */
+export function buildMakeupEffects(filter: FilterConfig) {
+  const effects: Record<string, unknown>[] = [
+    // skin smoothing always on (API default; keeps blend natural)
+    { category: 'skin_smooth', skinSmoothStrength: 40, skinSmoothColorIntensity: 30 },
+  ];
+  if (filter.lipColor) {
+    effects.push({
+      category: 'lip_color',
+      shape: { name: 'original' },
+      style: { type: 'full' },
+      palettes: [{ color: filter.lipColor, texture: 'matte', colorIntensity: Math.round(filter.lipOpacity * 100) }],
+    });
+  }
+  if (filter.eyeshadow) {
+    effects.push({
+      category: 'eye_shadow',
+      pattern: { name: '1color1' },
+      palettes: [{ color: '#8B5E3C', texture: 'matte', colorIntensity: 35 }],
+    });
+  }
+  if (filter.blush) {
+    effects.push({
+      category: 'blush',
+      pattern: { name: '2colors6' },
+      palettes: [
+        { color: '#F472B6', texture: 'matte', colorIntensity: 30 },
+        { color: '#F2A53E', texture: 'matte', colorIntensity: 25 },
+      ],
+    });
+  }
+  return effects;
+}
+
+/** AI Makeup Virtual Try-On → processed image URL. Cost: 1 unit. */
+export async function youcamMakeupVto(
+  imageBlob: Blob,
+  effects: Record<string, unknown>[]
+): Promise<MakeupResult> {
+  const fileId = await uploadImage(imageBlob, 'makeup-vto');
+  const taskId = await createTask('makeup-vto', {
+    src_file_id: fileId,
+    effects,
+    version: '1.0',
+  });
+  const result = await pollTask('makeup-vto', taskId);
+  return parseMakeupResult(result);
+}
+
+/** AI Aging Simulation → series of aged photos. Cost: 2 units. */
+export async function youcamAging(imageBlob: Blob): Promise<AgingResult> {
+  const fileId = await uploadImage(imageBlob, 'aging');
+  const taskId = await createTask('aging', { src_file_id: fileId });
+  const result = await pollTask('aging', taskId);
+  return parseAgingResult(result);
+}
+
+/** AI Fitzpatrick Skin Type → "I".."VI". Cost: 10 units. */
+export async function youcamFitzpatrick(imageBlob: Blob): Promise<FitzpatrickResult> {
+  const fileId = await uploadImage(imageBlob, 'fitzpatrick-scale-analyzer');
+  const taskId = await createTask('fitzpatrick-scale-analyzer', {
+    src_file_id: fileId,
+    version: '1.0',
+  });
+  const result = await pollTask('fitzpatrick-scale-analyzer', taskId);
+  return parseFitzpatrickResult(result);
 }
 
 /** AbortError helper for callers that want to swallow timeouts silently. */

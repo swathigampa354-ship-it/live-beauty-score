@@ -224,3 +224,68 @@ export function cadenceToMs(cadence: 'manual' | '2m' | '10m'): number | null {
       return null;
   }
 }
+
+// ---------------------------------------------------------------------------
+// New feature parsers (verified live Aug 2026):
+//   makeup-vto:               data.results.url
+//   aging:                    data.results.output[] = { res_age, url }
+//   fitzpatrick-scale-analyzer: data.results.fitzpatrick_scale ("I".."VI")
+// ---------------------------------------------------------------------------
+
+export interface MakeupResult {
+  imageUrl: string | null;
+}
+
+export interface AgingFrame {
+  age: number;
+  url: string;
+}
+
+export interface AgingResult {
+  frames: AgingFrame[];
+}
+
+export interface FitzpatrickResult {
+  scale: string | null; // "I" .. "VI"
+  /** raw metadata when present */
+  timed?: number;
+}
+
+export function parseMakeupResult(json: unknown): MakeupResult {
+  const url = dig(json, ['data', 'results', 'url']);
+  if (typeof url === 'string') return { imageUrl: url };
+  // alternative shapes: results[0].download_url / results.download_url
+  const arr = dig(json, ['data', 'results']);
+  if (Array.isArray(arr) && typeof arr[0]?.download_url === 'string') {
+    return { imageUrl: arr[0].download_url };
+  }
+  if (arr && typeof arr === 'object' && typeof (arr as Record<string, unknown>).download_url === 'string') {
+    return { imageUrl: (arr as Record<string, unknown>).download_url as string };
+  }
+  return { imageUrl: null };
+}
+
+export function parseAgingResult(json: unknown): AgingResult {
+  const frames: AgingFrame[] = [];
+  const output = dig(json, ['data', 'results', 'output']);
+  if (Array.isArray(output)) {
+    for (const item of output) {
+      if (!item || typeof item !== 'object') continue;
+      const obj = item as Record<string, unknown>;
+      if (typeof obj.url === 'string' && typeof obj.res_age === 'number') {
+        frames.push({ age: obj.res_age, url: obj.url });
+      }
+    }
+  }
+  frames.sort((a, b) => a.age - b.age);
+  return { frames };
+}
+
+export function parseFitzpatrickResult(json: unknown): FitzpatrickResult {
+  const scale = dig(json, ['data', 'results', 'fitzpatrick_scale']);
+  const timed = dig(json, ['data', 'results', 'timed']);
+  return {
+    scale: typeof scale === 'string' ? scale : null,
+    timed: typeof timed === 'number' ? timed : undefined,
+  };
+}

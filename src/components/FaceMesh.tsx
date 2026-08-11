@@ -25,6 +25,7 @@ import {
 } from '../utils/youcam';
 import { glowFromSkinAnalysis } from '../utils/youcamParsers';
 import { cadenceToMs } from '../utils/youcamParsers';
+import { setFrameSnap } from '../utils/frameBus';
 import type { EmotionLabel } from '../types/youcam';
 import { ScoreGauge } from './ScoreGauge';
 import { EmotionBadge } from './EmotionBadge';
@@ -261,6 +262,9 @@ export const FaceMeshComponent: React.FC<Props> = ({ mode, onError }) => {
         { filter, emotion, showMesh, skinTone },
         performance.now()
       );
+
+      // publish to the AI studio (used by makeup/aging/skin-report buttons)
+      setFrameSnap({ source, w: srcW, h: srcH, pts: landmarks });
 
       if (landmarks.length >= 468) {
         void runScore(source, srcW, srcH, landmarks, results.faceBlendshapes);

@@ -19,6 +19,7 @@ import { FaceMeshComponent, LiveMode } from './components/FaceMesh';
 import { StartScreen } from './components/StartScreen';
 import { FilterPicker } from './components/FilterPicker';
 import { CloudPanel } from './components/CloudPanel';
+import { AIStudioPanel } from './components/AIStudioPanel';
 import { useStore } from './store';
 
 const theme = createTheme({
@@ -126,6 +127,7 @@ export default function App() {
 
             <FilterPicker />
             <CloudPanel />
+            <AIStudioPanel />
           </Box>
         )}
       </Container>
