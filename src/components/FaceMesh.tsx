@@ -461,13 +461,15 @@ export const FaceMeshComponent: React.FC<Props> = ({ mode, onError }) => {
       <video ref={videoRef} style={{ display: 'none' }} autoPlay muted playsInline />
 
       <Paper
-        elevation={4}
+        elevation={0}
         sx={{
           position: 'relative',
-          borderRadius: 3,
+          borderRadius: 22,
           overflow: 'hidden',
-          background: '#120b21',
+          background: '#0b0b0d',
           aspectRatio: `${CANVAS_W} / ${CANVAS_H}`,
+          boxShadow: '0 20px 60px rgba(0,0,0,0.45)',
+          border: '1px solid rgba(255,255,255,0.08)',
         }}
       >
         <canvas
@@ -476,6 +478,17 @@ export const FaceMeshComponent: React.FC<Props> = ({ mode, onError }) => {
           height={CANVAS_H}
           style={{ width: '100%', height: '100%', display: 'block' }}
           aria-label="Live AR preview with makeup overlay and particles"
+        />
+
+        {/* legibility vignette — content fades at the edges */}
+        <Box
+          sx={{
+            position: 'absolute',
+            inset: 0,
+            pointerEvents: 'none',
+            background:
+              'linear-gradient(180deg, rgba(0,0,0,0.22) 0%, transparent 22%, transparent 66%, rgba(0,0,0,0.55) 100%)',
+          }}
         />
 
         {/* loading overlay */}
@@ -489,7 +502,8 @@ export const FaceMeshComponent: React.FC<Props> = ({ mode, onError }) => {
               alignItems: 'center',
               justifyContent: 'center',
               gap: 1.5,
-              background: 'rgba(18,11,33,0.85)',
+              background: 'rgba(10,10,12,0.82)',
+              backdropFilter: 'blur(12px)',
               color: '#fff',
             }}
           >
@@ -509,9 +523,10 @@ export const FaceMeshComponent: React.FC<Props> = ({ mode, onError }) => {
               position: 'absolute',
               top: 10,
               left: 10,
-              background: 'rgba(0,0,0,0.55)',
+              background: 'rgba(28,28,30,0.6)',
               color: '#fff',
-              backdropFilter: 'blur(4px)',
+              backdropFilter: 'blur(16px) saturate(180%)',
+              border: '1px solid rgba(255,255,255,0.14)',
             }}
           />
         )}
@@ -574,21 +589,30 @@ export const FaceMeshComponent: React.FC<Props> = ({ mode, onError }) => {
         <Box
           sx={{
             position: 'absolute',
-            bottom: 10,
+            bottom: 12,
             left: '50%',
             transform: 'translateX(-50%)',
             display: 'flex',
-            gap: 1.5,
+            gap: 2,
             alignItems: 'center',
-            background: 'rgba(0,0,0,0.55)',
-            borderRadius: 3,
-            px: 2,
-            py: 1,
-            backdropFilter: 'blur(6px)',
+            background: 'rgba(28,28,30,0.62)',
+            borderRadius: 24,
+            px: 2.4,
+            py: 1.1,
+            backdropFilter: 'blur(24px) saturate(180%)',
+            border: '1px solid rgba(255,255,255,0.12)',
+            boxShadow: '0 12px 40px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.1)',
           }}
         >
           <ScoreGauge value={beautyScore} />
-          {glowScore !== null && <ScoreGauge value={glowScore} label="Glow" color="#38bdf8" />}
+          {glowScore !== null && (
+            <Chip
+              size="small"
+              label={`Glow ${glowScore}`}
+              sx={{ background: 'rgba(100,210,255,0.16)', color: '#81d8ff', fontWeight: 650, border: '1px solid rgba(100,210,255,0.28)' }}
+            />
+          )}
+          <Box sx={{ width: 1, height: 40, background: 'rgba(255,255,255,0.12)' }} />
           <EmotionBadge emotion={emotion} confidence={emotionConfidence} />
         </Box>
 
@@ -607,7 +631,16 @@ export const FaceMeshComponent: React.FC<Props> = ({ mode, onError }) => {
               size="small"
               aria-label="Re-score now"
               onClick={() => useStore.getState().requestReScore()}
-              sx={{ background: 'rgba(0,0,0,0.55)', color: '#fff', '&:hover': { background: 'rgba(0,0,0,0.75)' } }}
+              className="pressable"
+              sx={{
+                width: 40,
+                height: 40,
+                background: 'rgba(28,28,30,0.62)',
+                color: '#fff',
+                border: '1px solid rgba(255,255,255,0.14)',
+                backdropFilter: 'blur(16px) saturate(180%)',
+                '&:hover': { background: 'rgba(255,255,255,0.14)' },
+              }}
             >
               <ReplayIcon fontSize="small" />
             </IconButton>
@@ -617,7 +650,16 @@ export const FaceMeshComponent: React.FC<Props> = ({ mode, onError }) => {
               size="small"
               aria-label="Toggle face mesh overlay"
               onClick={() => useStore.getState().toggleMesh()}
-              sx={{ background: 'rgba(0,0,0,0.55)', color: '#fff', '&:hover': { background: 'rgba(0,0,0,0.75)' } }}
+              className="pressable"
+              sx={{
+                width: 40,
+                height: 40,
+                background: 'rgba(28,28,30,0.62)',
+                color: '#fff',
+                border: '1px solid rgba(255,255,255,0.14)',
+                backdropFilter: 'blur(16px) saturate(180%)',
+                '&:hover': { background: 'rgba(255,255,255,0.14)' },
+              }}
             >
               {showMesh ? <FaceRetouchingOffIcon fontSize="small" /> : <CameraswitchIcon fontSize="small" />}
             </IconButton>

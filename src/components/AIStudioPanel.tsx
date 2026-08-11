@@ -146,25 +146,26 @@ export const AIStudioPanel: React.FC = () => {
   const report = modal?.kind === 'report' ? modal.report : undefined;
 
   const buttonSx = {
-    borderRadius: 2.5,
+    borderRadius: 999,
     color: '#fff',
-    borderColor: 'rgba(255,255,255,0.25)',
-    '&:hover': { borderColor: '#ec4899', background: 'rgba(236,72,153,0.12)' },
+    borderColor: 'rgba(255,255,255,0.14)',
+    background: 'rgba(255,255,255,0.07)',
+    backdropFilter: 'blur(16px) saturate(180%)',
+    textTransform: 'none',
+    fontWeight: 600,
+    letterSpacing: '-0.005em',
+    '&:hover': { background: 'rgba(255,255,255,0.14)', borderColor: 'rgba(255,255,255,0.25)' },
+    '&:active': { transform: 'scale(0.97)' },
   };
 
   return (
     <Paper
-      elevation={2}
-      sx={{
-        p: 2,
-        borderRadius: 3,
-        background: 'rgba(255,255,255,0.06)',
-        border: '1px solid rgba(255,255,255,0.1)',
-        backdropFilter: 'blur(8px)',
-      }}
+      elevation={0}
+      className="glass"
+      sx={{ p: 2.2, borderRadius: 22, background: 'transparent' }}
     >
       <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 1 }}>
-        <Typography variant="overline" sx={{ color: 'rgba(255,255,255,0.6)', letterSpacing: 1 }}>
+        <Typography variant="overline" sx={{ color: 'rgba(235,235,245,0.5)', letterSpacing: '0.09em', fontSize: 10.5 }}>
           AI Studio — real YouCam transformations
         </Typography>
         <Chip
@@ -209,10 +210,10 @@ export const AIStudioPanel: React.FC = () => {
         onClose={() => setModal(null)}
         maxWidth="lg"
         fullWidth
-        PaperProps={{ sx: { background: '#1a1030', color: '#fff', borderRadius: 3 } }}
+        PaperProps={{ sx: { backgroundImage: 'none' } }}
       >
         <DialogTitle sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', pb: 1 }}>
-          <Typography variant="h6" sx={{ fontWeight: 700 }}>
+          <Typography variant="h6" sx={{ fontWeight: 750, letterSpacing: '-0.02em' }}>
             {modal?.kind === 'makeup' && '💄 AI Makeup — before / after'}
             {modal?.kind === 'aging' && '🧓 Time Machine — your face through the years'}
             {modal?.kind === 'fitz' && '🧬 Fitzpatrick Skin Type'}

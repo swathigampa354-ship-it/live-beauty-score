@@ -110,7 +110,7 @@ console.log('✓ canvas is painting frames');
 await page.waitForFunction(
   () => {
     const meter = document.querySelector('[role="meter"]');
-    return meter && Number(meter.getAttribute('aria-valuenow')) > 0;
+    return meter && Number(meter.getAttribute('aria-valuenow')) >= 60; // spring settles
   },
   { timeout: 60_000 }
 );
@@ -144,7 +144,7 @@ if (FAKE_CAMERA) {
     await page.waitForFunction(
       () => {
         const meter = document.querySelector('[role="meter"]');
-        return meter && Number(meter.getAttribute('aria-valuenow')) > 0;
+        return meter && Number(meter.getAttribute('aria-valuenow')) >= 60; // spring settles
       },
       { timeout: 90_000 }
     );

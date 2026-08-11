@@ -1,13 +1,4 @@
-import React from 'react';
-import {
-  Box,
-  Chip,
-  Paper,
-  Slider,
-  ToggleButton,
-  ToggleButtonGroup,
-  Typography,
-} from '@mui/material';
+import { Box, Chip, Paper, Slider, Typography } from '@mui/material';
 import { useStore } from '../store';
 
 const LIP_SWATCHES = [
@@ -25,30 +16,26 @@ const TOGGLES = [
   { key: 'particles', label: 'Particles' },
 ] as const;
 
-/** AR filter controls: lip color, makeup toggles, lip opacity, mesh view. */
+type ToggleKey = (typeof TOGGLES)[number]['key'];
+
+/** AR filter controls — Apple-style: swatches with spring selection,
+ * an iOS segmented control, a frosted glass card. */
 export const FilterPicker: React.FC = () => {
   const { filter, showMesh, setFilter, toggleMesh } = useStore();
 
-  const activeToggles = TOGGLES.filter((t) => filter[t.key]).map((t) => t.key);
+  const toggle = (key: ToggleKey) => {
+    setFilter({ [key]: !filter[key] } as Partial<typeof filter>);
+  };
 
   return (
-    <Paper
-      elevation={2}
-      sx={{
-        p: 2,
-        borderRadius: 3,
-        background: 'rgba(255,255,255,0.06)',
-        border: '1px solid rgba(255,255,255,0.1)',
-        backdropFilter: 'blur(8px)',
-      }}
-    >
-      <Typography variant="overline" sx={{ color: 'rgba(255,255,255,0.6)', letterSpacing: 1 }}>
+    <Paper elevation={0} className="glass" sx={{ p: 2.2, borderRadius: 22, background: 'transparent' }}>
+      <Typography variant="overline" sx={{ color: 'rgba(235,235,245,0.5)', letterSpacing: '0.09em', fontSize: 10.5 }}>
         AR Filters
       </Typography>
 
-      <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1.2, alignItems: 'center', mt: 0.8 }}>
+      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.4, mt: 1.2, flexWrap: 'wrap' }}>
         {/* lip color swatches */}
-        <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }} role="radiogroup" aria-label="Lip color">
+        <Box sx={{ display: 'flex', gap: 0.9, alignItems: 'center' }} role="radiogroup" aria-label="Lip color">
           {LIP_SWATCHES.map((s) => {
             const active = filter.lipColor.toUpperCase() === s.hex.toUpperCase();
             return (
@@ -66,60 +53,89 @@ export const FilterPicker: React.FC = () => {
                   }
                 }}
                 sx={{
-                  width: 34,
-                  height: 34,
+                  width: 32,
+                  height: 32,
                   borderRadius: '50%',
                   background: s.hex,
                   cursor: 'pointer',
-                  border: active ? '3px solid #fff' : '3px solid transparent',
-                  outline: active ? '2px solid rgba(255,255,255,0.4)' : 'none',
-                  '&:hover': { transform: 'scale(1.1)' },
-                  transition: 'transform 0.15s',
+                  border: active ? '2.5px solid #fff' : '2.5px solid rgba(255,255,255,0.25)',
+                  outline: active ? '3px solid rgba(255,255,255,0.22)' : 'none',
+                  transform: active ? 'scale(1.08)' : 'scale(1)',
+                  boxShadow: '0 2px 10px rgba(0,0,0,0.35)',
+                  transition:
+                    'transform 220ms cubic-bezier(0.34,1.56,0.64,1), border-color 150ms ease, outline-color 150ms ease',
                 }}
               />
             );
           })}
         </Box>
 
-        <Box sx={{ width: 140 }}>
-          <Slider
-            size="small"
-            min={0.15}
-            max={1}
-            step={0.05}
-            value={filter.lipOpacity}
-            onChange={(_, v) => setFilter({ lipOpacity: v as number })}
-            aria-label="Lip tint opacity"
-            sx={{ color: '#ec4899' }}
-          />
+        {/* lip opacity */}
+        <Box sx={{ width: 130, mx: 1 }}>
+          <Slider size="small" min={0.15} max={1} step={0.05} value={filter.lipOpacity} onChange={(_, v) => setFilter({ lipOpacity: v as number })} aria-label="Lip tint opacity" />
         </Box>
-
-        <ToggleButtonGroup
-          size="small"
-          value={activeToggles}
-          onChange={(_, next: string[]) => {
-            if (!next || next.length === 0) return;
-            const patch: Record<string, boolean> = {};
-            for (const t of TOGGLES) patch[t.key] = next.includes(t.key);
-            setFilter(patch);
-          }}
-          aria-label="Makeup effects"
-          sx={{ '& .MuiToggleButton-root': { color: '#fff', borderColor: 'rgba(255,255,255,0.2)' } }}
-        >
-          {TOGGLES.map((t) => (
-            <ToggleButton key={t.key} value={t.key} aria-pressed={filter[t.key]}>
-              {t.label}
-            </ToggleButton>
-          ))}
-        </ToggleButtonGroup>
 
         <Chip
           label="Face mesh"
           onClick={toggleMesh}
           color={showMesh ? 'secondary' : 'default'}
           variant={showMesh ? 'filled' : 'outlined'}
-          sx={showMesh ? {} : { color: '#fff', borderColor: 'rgba(255,255,255,0.3)' }}
+          sx={
+            showMesh
+              ? { background: 'rgba(236,72,153,0.85)', color: '#fff', fontWeight: 600, border: 'none' }
+              : { color: 'rgba(235,235,245,0.7)', borderColor: 'rgba(255,255,255,0.22)' }
+          }
         />
+      </Box>
+
+      {/* segmented control (iOS style) */}
+      <Box
+        role="group"
+        aria-label="Makeup effects"
+        sx={{
+          display: 'inline-flex',
+          mt: 1.6,
+          p: 0.4,
+          borderRadius: 999,
+          background: 'rgba(255,255,255,0.08)',
+          border: '1px solid rgba(255,255,255,0.1)',
+          gap: 0.2,
+        }}
+      >
+        {TOGGLES.map((t) => {
+          const on = filter[t.key];
+          return (
+            <Box
+              key={t.key}
+              role="button"
+              tabIndex={0}
+              aria-pressed={on}
+              onClick={() => toggle(t.key)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  toggle(t.key);
+                }
+              }}
+              sx={{
+                px: 1.7,
+                py: 0.75,
+                borderRadius: 999,
+                cursor: 'pointer',
+                userSelect: 'none',
+                fontSize: 12.5,
+                fontWeight: 650,
+                letterSpacing: '-0.005em',
+                color: on ? '#0a0a0c' : 'rgba(235,235,245,0.65)',
+                background: on ? '#fff' : 'transparent',
+                boxShadow: on ? '0 1px 4px rgba(0,0,0,0.35)' : 'none',
+                transition: 'background 220ms cubic-bezier(0.21,1.02,0.73,1), color 180ms ease',
+              }}
+            >
+              {t.label}
+            </Box>
+          );
+        })}
       </Box>
     </Paper>
   );

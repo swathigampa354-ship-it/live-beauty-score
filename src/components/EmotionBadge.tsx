@@ -1,5 +1,4 @@
-import React from 'react';
-import { Box, LinearProgress, Typography } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 import type { EmotionLabel } from '../types/youcam';
 
 const EMOJI: Record<EmotionLabel, string> = {
@@ -29,35 +28,43 @@ interface Props {
 
 export const EmotionBadge: React.FC<Props> = ({ emotion, confidence = 0 }) => {
   return (
-    <Box
-      sx={{ minWidth: 96, textAlign: 'left', color: '#fff' }}
-      aria-label={`Current emotion: ${LABEL[emotion]}`}
-    >
-      <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.8 }}>
-        <Typography variant="h5" component="span" aria-hidden="true">
+    <Box sx={{ minWidth: 92, textAlign: 'left', color: '#fff' }} aria-label={`Current emotion: ${LABEL[emotion]}`}>
+      <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.9 }}>
+        {/* key={emotion} replays the spring pop on every emotion change */}
+        <Typography
+          key={emotion}
+          component="span"
+          className="animate-pop"
+          sx={{ fontSize: 28, lineHeight: 1 }}
+          aria-hidden="true"
+        >
           {EMOJI[emotion]}
         </Typography>
-        <Typography variant="subtitle1" sx={{ fontWeight: 700, lineHeight: 1.1 }}>
+        <Typography sx={{ fontSize: 15, fontWeight: 650, letterSpacing: '-0.01em', lineHeight: 1.15 }}>
           {LABEL[emotion]}
         </Typography>
       </Box>
-      <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.8, mt: 0.4 }}>
-        <LinearProgress
-          variant="determinate"
-          value={Math.round(confidence * 100)}
+      <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.7, mt: 0.7 }}>
+        <Box
           sx={{
             flex: 1,
-            height: 4,
+            height: 3,
             borderRadius: 2,
-            background: 'rgba(255,255,255,0.18)',
-            '& .MuiLinearProgress-bar': {
+            background: 'rgba(255,255,255,0.16)',
+            overflow: 'hidden',
+          }}
+        >
+          <Box
+            sx={{
+              height: '100%',
+              width: `${Math.round(confidence * 100)}%`,
               borderRadius: 2,
               background: 'linear-gradient(90deg, #a855f7, #ec4899)',
-            },
-          }}
-          aria-label={`Emotion confidence ${Math.round(confidence * 100)} percent`}
-        />
-        <Typography variant="caption" sx={{ color: 'rgba(255,255,255,0.7)' }}>
+              transition: 'width 500ms cubic-bezier(0.21,1.02,0.73,1)',
+            }}
+          />
+        </Box>
+        <Typography sx={{ fontSize: 9.5, fontWeight: 600, color: 'rgba(235,235,245,0.5)', fontVariantNumeric: 'tabular-nums' }}>
           {Math.round(confidence * 100)}%
         </Typography>
       </Box>
