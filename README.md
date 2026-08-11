@@ -12,7 +12,13 @@ Built for the **YouCam API Hackathon** (Devpost)
 - **On‑device face mesh** (Google Mediapipe, 478 landmarks + 52 blendshapes) runs at 30–60 fps entirely in the browser.
 - A **beauty‑score gauge** (0–100) driven by real facial geometry (symmetry, proportions, harmony) — plus an **emotion‑aware particle system** — confetti when you're happy, rain when you're sad, sparkles when you're surprised, embers when you're angry.
 - **Landmark‑anchored AR makeup**: lip tint that tracks your mouth, eyeshadow, blush, glow — with a live filter picker.
-- **YouCam Cloud mode** (optional, unit‑conserving): with a real API key on the backend, the app calls YouCam's **`skin-tone-analysis`** and **`skin-analysis`** endpoints to add a genuine cloud‑powered **Glow Score** (skin health: radiance, firmness, texture, pores) that blends into your beauty score, plus a real skin‑tone chip. ~1 unit per successful task — the UI shows a live unit counter.
+- **YouCam Cloud mode** (optional, unit‑conserving): with a real API key on the backend, the app calls YouCam's **`skin-tone-analysis`** and **`skin-analysis`** endpoints to add a genuine cloud‑powered **Glow Score** (skin health: radiance, firmness, texture, pores) that blends into your beauty score, plus a real skin‑tone chip. The UI shows a live unit counter.
+- **AI Studio** — real YouCam transformations of your live frame (all verified live):
+  - 💄 **AI Makeup** (1u) — YouCam AI applies your current lip/blush/eyeshadow config → before/after comparison slider
+  - 🧓 **Time Machine** (2u) — AI aging series (age 12 → 40+) in a grid
+  - 🧬 **Skin Type** (10u) — Fitzpatrick I–VI classification with descriptions
+  - 📋 **Full Skin Report** (16u) — all 14 skin concerns scored + detection mask overlays + overall score + skin age
+- **Multi‑key rotation**: set `YOUCAM_API_KEYS=sk-a,sk-b,sk-c` (comma‑separated team keys) and the proxy round‑robins them — more keys = more budget, zero code changes.
 - **Zero‑credential demo mode**: without a key, the full on‑device pipeline keeps every feature working.
 
 All heavy vision runs client‑side (privacy‑friendly — your video never leaves your device); only tiny JPEG snapshots are sent to YouCam when cloud scoring is enabled.
@@ -31,6 +37,10 @@ The YouCam API is **server‑to‑server** (`/s2s/`) — browsers get CORS error
 | **Skin age** | same `skin-analysis` response (`skin_age` entry) | same cadence | included above |
 | **Skin tone** chip | `task/skin-tone-analysis` | once per session + button | **20 units/task** |
 | Upload + polling | `file/{slug}` + `task/{slug}/{id}` | per call | free |
+| 💄 AI Makeup | `task/makeup-vto` (lip/blush/eyeshadow from your filter config) | on demand | 1 unit |
+| 🧓 Time Machine | `task/aging` | on demand | 2 units |
+| 🧬 Skin Type | `task/fitzpatrick-scale-analyzer` | on demand | 10 units |
+| 📋 Full Skin Report | `task/skin-analysis` (14 concerns) | on demand | 16 units |
 
 > **Verified live** with a real hackathon API key: skin-analysis returns `data.results.output[]` with `{type, ui_score, raw_score, mask_urls}` plus `all` (overall) and `skin_age` entries; skin-tone returns `data.results.color.skin_color` (hex) + `face_quality`. Snapshots are **face‑cropped** (the analyzers reject faces that are too small in-frame). Errors and polling consume 0 units.
 
@@ -88,6 +98,7 @@ npm run build  # production bundle
    | Key | Value |
    |-----|-------|
    | `YOUCAM_API_KEY` | your API key *(optional — app runs on-device without it)* |
+   | `YOUCAM_API_KEYS` | comma‑separated team keys, rotated round‑robin *(optional)* |
 
 4. **Deploy** → you get `https://live-beauty-score.vercel.app` — paste that into Devpost's *Live Demo* field.
 
