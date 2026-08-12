@@ -1,0 +1,15 @@
+import { chromium } from 'playwright-core';
+import { homedir } from 'node:os';
+import { join } from 'node:path';
+const exec = join(homedir(), '.cache', 'ms-playwright', 'chromium_headless_shell-1234', 'chrome-headless-shell-linux64', 'chrome-headless-shell');
+const browser = await chromium.launch({ executablePath: exec, args: [] });
+const page = await browser.newPage();
+const fails = [];
+page.on('response', r => { if (r.status() === 404) fails.push(r.url()); });
+page.on('requestfailed', r => fails.push('FAILED: ' + r.url()));
+await page.goto('http://localhost:5273/', { waitUntil: 'networkidle', timeout: 30000 });
+await page.waitForTimeout(2000);
+console.log('404/errors:');
+fails.slice(0, 15).forEach(u => console.log(' ', u));
+console.log('total:', fails.length);
+await browser.close();

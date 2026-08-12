@@ -1,0 +1,20 @@
+import { chromium } from 'playwright-core';
+import { homedir } from 'node:os';
+import { join } from 'node:path';
+const exec = join(homedir(), '.cache', 'ms-playwright', 'chromium_headless_shell-1234', 'chrome-headless-shell-linux64', 'chrome-headless-shell');
+const browser = await chromium.launch({ executablePath: exec, args: ['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'] });
+const page = await browser.newPage({ viewport: { width: 1300, height: 1000 } });
+const fails = [];
+page.on('response', r => { if (r.status() >= 400) fails.push(r.status() + ' ' + r.url()); });
+await page.goto('http://localhost:4173/tryon-studio/', { waitUntil: 'networkidle', timeout: 30000 });
+await page.waitForTimeout(2500);
+const title = await page.locator('.main-title').textContent().catch(()=> 'n/a');
+const thumbs = await page.locator('.thumb img').count();
+const loaded = await page.locator('.thumb img').evaluateAll(imgs => imgs.filter(i => i.complete && i.naturalWidth > 0).length);
+console.log('title:', title?.trim());
+console.log('thumbnails:', thumbs, '| loaded OK:', loaded);
+console.log('failed requests:', fails.length);
+fails.slice(0,8).forEach(f => console.log('  ', f));
+if (loaded === thumbs && thumbs > 0 && fails.length === 0) console.log('✅ PRODUCTION PREVIEW: ALL ASSETS LOAD');
+else { console.log('❌ ISSUES FOUND'); process.exit(1); }
+await browser.close();
