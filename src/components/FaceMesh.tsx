@@ -55,7 +55,7 @@ function getLandmarker(kind: LandmarkerKind): Promise<FaceLandmarkerType> {
 
   const promise = (async () => {
     const { FaceLandmarker, FilesetResolver } = await import('@mediapipe/tasks-vision');
-    const vision = await FilesetResolver.forVisionTasks('/vendor/wasm');
+    const vision = await FilesetResolver.forVisionTasks(`${import.meta.env.BASE_URL}vendor/wasm`);
     const options = {
       baseOptions: { modelAssetPath: '/models/face_landmarker.task' },
       runningMode: kind,
@@ -82,7 +82,11 @@ function getLandmarker(kind: LandmarkerKind): Promise<FaceLandmarkerType> {
   return promise;
 }
 
-const DEMO_FACES = ['/demo/face-1.jpg', '/demo/face-2.jpg', '/demo/face-3.jpg'];
+const DEMO_FACES = [
+  `${import.meta.env.BASE_URL}demo/face-1.jpg`,
+  `${import.meta.env.BASE_URL}demo/face-2.jpg`,
+  `${import.meta.env.BASE_URL}demo/face-3.jpg`,
+];
 
 function preloadImage(src: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {

@@ -7,7 +7,10 @@ import basicSsl from '@vitejs/plugin-basic-ssl';
 // which is fine behind an HTTPS reverse proxy (Vercel / preview tunnels).
 const useHttps = process.env.HTTPS === 'true';
 
+const base = process.env.NODE_ENV === 'production' ? '/live-beauty-score/' : '/';
+
 export default defineConfig({
+  base,
   plugins: [react(), ...(useHttps ? [basicSsl()] : [])],
   server: {
     port: 5173,

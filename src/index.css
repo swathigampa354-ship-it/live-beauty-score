@@ -80,12 +80,17 @@ body {
 }
 
 /* ---------------- surfaces ---------------- */
+/* Radius scale (one documented rule — design audit):
+   buttons/inputs = 8px · cards/panels = 12-16px · media frame = 16px · chips = pill */
+
 .card-cream {
   background: var(--surface-card);
   border: 1px solid var(--hairline);
   border-radius: var(--r-lg);
-  box-shadow: 0 1px 2px rgba(20, 20, 19, 0.04);
+  box-shadow: 0 1px 2px rgba(169, 88, 62, 0.06), 0 8px 24px rgba(169, 88, 62, 0.06);
+  transition: box-shadow 220ms ease, transform 220ms ease;
 }
+.card-cream:hover { box-shadow: 0 2px 4px rgba(169,88,62,0.08), 0 14px 36px rgba(169,88,62,0.12); }
 
 .dark-panel {
   background: var(--dark);

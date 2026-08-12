@@ -28,7 +28,7 @@ export const StartScreen: React.FC<Props> = ({ onStart }) => (
   <Box sx={{ textAlign: 'center', pt: { xs: 5, sm: 8 }, pb: { xs: 4, sm: 6 }, px: 2, maxWidth: 640, mx: 'auto' }}>
     {/* logo */}
     <Box className="animate-rise" sx={{ width: 72, height: 72, mx: 'auto', mb: 2 }}>
-      <img src="/assets/logo.svg" alt="Live-Beauty-Score logo" style={{ width: 72, height: 72 }} />
+      <img src={`${import.meta.env.BASE_URL}assets/logo.svg`} alt="Live-Beauty-Score logo" style={{ width: 72, height: 72 }} />
     </Box>
 
     <Typography

@@ -23,7 +23,7 @@ import { useStore } from './store';
 const theme = createTheme({
   palette: {
     mode: 'light',
-    primary: { main: '#cc785c' },
+    primary: { main: '#a9583e' }, // AA-safe terracotta (5.06:1 on white)
     secondary: { main: '#5db8a6' },
     success: { main: '#5db872' },
     warning: { main: '#d4a017' },
@@ -49,12 +49,19 @@ const theme = createTheme({
       styleOverrides: {
         body: {
           background:
-            'radial-gradient(900px 520px at 10% -6%, rgba(204,120,92,0.10) 0%, transparent 55%), radial-gradient(800px 480px at 108% 8%, rgba(232,165,90,0.08) 0%, transparent 50%), #faf9f5',
+            'radial-gradient(900px 520px at 10% -6%, rgba(169,88,62,0.09) 0%, transparent 55%), radial-gradient(800px 480px at 108% 8%, rgba(232,165,90,0.07) 0%, transparent 50%), #faf9f5',
           backgroundAttachment: 'fixed',
         },
       },
     },
-    MuiPaper: { styleOverrides: { root: { backgroundImage: 'none' } } },
+    MuiPaper: {
+      styleOverrides: {
+        root: { backgroundImage: 'none' },
+        // tinted, warm elevation shadows (no flat black)
+        elevation1: { boxShadow: '0 1px 2px rgba(169,88,62,0.08), 0 4px 16px rgba(169,88,62,0.08)' },
+        elevation2: { boxShadow: '0 2px 4px rgba(169,88,62,0.08), 0 12px 32px rgba(169,88,62,0.12)' },
+      },
+    },
     MuiButton: { styleOverrides: { root: { textTransform: 'none', fontWeight: 500, borderRadius: 8 } } },
     MuiChip: { styleOverrides: { root: { borderRadius: 999 } } },
     MuiBackdrop: {
@@ -139,7 +146,7 @@ export default function App() {
         }}
       >
         <Box sx={{ maxWidth: 900, mx: 'auto', px: { xs: 2, sm: 3 }, height: 56, display: 'flex', alignItems: 'center', gap: 1.5 }}>
-          <img src="/assets/logo.svg" alt="" style={{ height: 30, width: 30 }} />
+          <img src={`${import.meta.env.BASE_URL}assets/logo.svg`} alt="" style={{ height: 30, width: 30 }} />
           <Typography sx={{ flexGrow: 1, fontWeight: 600, fontSize: 17, letterSpacing: '-0.01em', color: 'var(--ink)' }}>
             Live‑Beauty‑Score
           </Typography>
